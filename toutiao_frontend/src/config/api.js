@@ -11,11 +11,11 @@ export const apiConfig = {
 
 export const aiChatConfig = {
   // OpenAI API地址
-  apiEndpoint: 'https://dashscope.aliyuncs.com/compatible-mode/v1/chat/completions',
+  apiEndpoint: 'https://api.deepseek.com/chat/completions',
   
   // API Key (由开发人员指定)
-  apiKey: '你自己的api',
+  apiKey: 'sk-181fad16c3974783aef3ff1b4c98547d',
   
   // 使用的模型
-  model: 'qwen3-max-preview'
+  model: 'deepseek-flash'
 }

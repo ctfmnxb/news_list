@@ -20,9 +20,24 @@ async def get_categories(db: AsyncSession , skip: int = 0, limit: int = 100):
 
 #获取新闻
 async def get_news_list(db: AsyncSession, category_id : int , skip: int = 0, limit: int = 100):
+    #尝试从缓存获取数据 skip = (page - 1) * limit
+    page = skip // limit + 1
+    cached_news_list = await news_cache.get_cached_news_list(category_id , page , limit)
+    if cached_news_list:
+        return [News(**item) for item in cached_news_list]
     stmt = select(News).where(News.category_id == category_id).offset(skip).limit(limit)
     res = await db.execute(stmt)
-    return res.scalars().all()
+    news_list = res.scalars().all()
+
+    #写入缓存
+    if news_list :
+        news_list = jsonable_encoder(news_list)
+        await news_cache.set_cache_news_list(category_id , page , limit , news_list)
+        """
+        也可以转化成pydantic对象然后再转成字典格式
+        """
+
+    return news_list
 
 
 #计算新闻总量

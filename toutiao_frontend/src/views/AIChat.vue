@@ -122,7 +122,6 @@ const fetchAIResponse = async (userMessage) => {
       headers: {
         'Content-Type': 'application/json',
         'Authorization': `Bearer ${apiKey.value}`,
-        'X-DashScope-SSE': 'enable' // 添加阿里云DashScope所需的SSE头
       },
       body: JSON.stringify({
         model: model.value,

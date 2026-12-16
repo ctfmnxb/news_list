@@ -39,7 +39,7 @@ async def get_lists(db: AsyncSession = Depends(get_db),
                     page_size : int = Query(default = 10 ,alias="pageSize" , le=100)
                     ):
     offset = (page - 1) * page_size
-    news_list = await news.get_news_list(db , category_id , offset, page_size)
+    news_list = await news_cache.get_news_list(db , category_id , offset, page_size)
     total = await news.get_news_count(db , category_id)
     #跳过的+当前列表的数量是否小于总量
     has_more = (offset + len(news_list)) < total
