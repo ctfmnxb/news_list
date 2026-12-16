@@ -2,7 +2,7 @@ from fastapi import APIRouter, Depends, Query, HTTPException
 from sqlalchemy.ext.asyncio import AsyncSession
 
 from config.db_conf import get_db
-from crud import news
+from crud import news, news_cache
 
 #创建APIrouter实例,prefix是路由前缀(api接口文档),tags是分组标签
 router = APIRouter(prefix="/api/news", tags=["news"])
@@ -16,7 +16,7 @@ router = APIRouter(prefix="/api/news", tags=["news"])
 """
 @router.get("/categories")
 async def get_categories(skip: int = 0 , limit: int = 100  , db: AsyncSession = Depends(get_db)):
-    categories = await news.get_categories(db , skip, limit)
+    categories = await news_cache.get_categories(db , skip, limit)
     #await categories.commit()
     return {
         "code": 200,
