@@ -16,9 +16,8 @@ redis_client = redis.Redis(
     decode_responses=True # 是否将字符数据解码成字符串
 )
 
-#封装设置和读取缓存的方法
-
-
+# 封装设置和读取缓存的方法
+# json.dump用于对象序列化，loads用于字符串的反序列化 ，jsonable_encoder用于接收orm对象将其转化成字典或者列表
 
 # 读取字符串
 async def get_cache(key : str):
@@ -35,6 +34,7 @@ async def get_json_cache(key : str):
     try:
         data =  await redis_client.get(key)
         if data:
+            # 反序列化
             return json.loads(data)
         else:
             return None

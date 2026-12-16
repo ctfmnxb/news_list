@@ -42,9 +42,15 @@ async def get_news_list(db: AsyncSession, category_id : int , skip: int = 0, lim
 
 #计算新闻总量
 async def get_news_count(db: AsyncSession, category_id : int):
+    #先搜索缓存
+    cached_news_count = await news_cache.get_cached_news_count(category_id)
+    if cached_news_count is not None:
+        return cached_news_count
     stmt = select(func.count(News.id)).where(News.category_id == category_id)
     res = await db.execute(stmt)
-    return res.scalar_one()
+    count = res.scalar_one()
+    await news_cache.set_cached_news_count(category_id , count)
+    return count
 
 #获取新闻详情
 async def get_news_detail(db: AsyncSession, news_id : int):

@@ -1,13 +1,12 @@
 # 新闻相关的缓存方法 ， 自设计key-value
 from typing import Any, Dict, List, Optional
 
-from sqlalchemy.util import await_
 
 from config.cache_conf import get_json_cache , set_cache
 
 CATEGORIES_KEYS = "news : categories"
 NEWS_LIST_PREFIX = "news_list:"
-
+NEWS_COUNT_PREFIX = "news_count:"
 
 #获取新闻分类缓存
 async def get_cached_categories():
@@ -34,3 +33,14 @@ async def get_cached_news_list(category_id : Optional[int] , page : int ,
     category_part = category_id if category_id is not None else "all"
     key = f"{NEWS_LIST_PREFIX}{category_part}:{page}:{page_size}"
     return await get_json_cache(key)
+
+
+# 缓存新闻总量
+async def get_cached_news_count(category_id : int):
+    key = f"{NEWS_COUNT_PREFIX}{category_id}"
+    return await get_json_cache(key)
+
+# 设置缓存新闻总量
+async def set_cached_news_count(category_id : int, count : int ,expire : int = 1800):
+    key = f"{NEWS_COUNT_PREFIX}{category_id}"
+    return await set_cache(key, count, expire)
